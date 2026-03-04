@@ -11,18 +11,18 @@ The goal of this project is to provide an easy framework to launch jobs and chec
 The workflow of this is the following order:
 1. Identify the benchmarks and config's, and identify them in the provided SPEC root directory. Work off of the latest version (0000 vs. 0001, it will select 0001).
 2. Find whole program pinballs (wpb). If they don't exist, do the following:
-  a. Extract the run commands using "specinvoke -nn". Absolute path is used, we do not call source shrc.
-  b. Generate run scripts for each benchmark instance (combination of benchmark and config that a run directory was found for).
-  c. Submit these as slurm jobs with 64G of RAM (OOM occurred with 16G) and 4 day limits. Create directories within the provided output directory.
+    1. Extract the run commands using "specinvoke -nn". Absolute path is used, we do not call source shrc.
+    2. Generate run scripts for each benchmark instance (combination of benchmark and config that a run directory was found for).
+    3. Submit these as slurm jobs with 64G of RAM (OOM occurred with 16G) and 4 day limits. Create directories within the provided output directory.
 3. Find wpb bbprofiles. If they do not exist, do the following:
-  a. Generate wpb bbprofile slurm script, and leave it in the directory with the wpb.
-  b. Submit these as slurm jobs with the same parameters as above.
+    1. Generate wpb bbprofile slurm script, and leave it in the directory with the wpb.
+    2. Submit these as slurm jobs with the same parameters as above.
 4. Find simpoints and weights. If they do not exist, do the following:
-  a. Create slurm script to group simpoints, and put it in each benchmark instance directory with the bbprofile and wpb.
-  b. Submit these as jobs.
+    1. Create slurm script to group simpoints, and put it in each benchmark instance directory with the bbprofile and wpb.
+    2. Submit these as jobs.
 5. Find simpoint pinballs. If they do not exist, do the following:
-  a. Create a pinballs directory in each instance directory.
-  b. Place a script in there to generate pinballs for each region defined in the simpoints.out and weights.out files, using the 'region-id' flag and a 3x warmup period as described above.
+    1. Create a pinballs directory in each instance directory.
+    2. Place a script in there to generate pinballs for each region defined in the simpoints.out and weights.out files, using the `region-id` flag and a 3x warmup period as described above.
 6. If simpoint pinballs exist, the program will exit. If you want more functionality, you may have to edit it and add them yourself.
 
 # Run locally
@@ -38,23 +38,23 @@ rm sde-external-10.7.0-2026-02-18-lin.tar.xz
 3. Have an output directory. This should be capable of receiving potentially several hundred GB, up to several TB.
 
 ## Configure to your environment
-Change:
-  in Program.cs:
-    outputDir to your desired output path.
-    specBaseDirectory to your spec base directory.
-    sdePath to your path to SDE kit.
+1. Change:
+    1. in Program.cs:
+        1. outputDir to your desired output path.
+        2. specBaseDirectory to your spec base directory.
+        3. sdePath to your path to SDE kit.
 
-if no dotnet kit is available, check:
+2. if no dotnet kit is available, check:
 ```
 which dotnet
 ```
 
-if nothing outputs, then load dotnet if on CS servers with:
+3. if nothing outputs, then load dotnet if on CS servers with:
 ```
 module load dotnet-sdk/10.0.100
 ```
 ## Build and run
-Retry  'which dotnet' and verify it outputs a path, and then run:
+Retry  `which dotnet` and verify it outputs a path, and then run:
 ```
 dotnet run
 ```
