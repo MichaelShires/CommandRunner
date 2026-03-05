@@ -100,8 +100,9 @@ namespace CommandRunner
             {
                 var instancePath = Path.Combine(outputDir, instance.Benchmark.ToString(), instance.Config.Name);
                 
-                // Check if the directory exists AND if it contains any files starting with "wpb."
-                if (!Directory.Exists(instancePath) || !Directory.EnumerateFiles(instancePath, "*wpb*").Any())
+                // Check if the directory exists AND if it contains any files containing "wpb".
+                var dir = new DirectoryInfo(instancePath);
+                if (!dir.Exists || !dir.EnumerateFiles("*wpb*").Any())
                 {
                     Console.WriteLine($"[MISSING] No whole pinball found for {instance.Benchmark.Name} [{instance.Config.Name}]");
                     missingInstances.Add(instance);

@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 public class SpecRunner
 {
@@ -182,7 +183,7 @@ public class SpecRunner
                     continue;
                 }
 
-                Console.WriteLine($"Extracted spec command for {instance.Benchmark}: {specCommandData.RawCommand}");
+                //Console.WriteLine($"Extracted spec command for {instance.Benchmark}: {specCommandData.RawCommand}");
                 
                 // [CHANGE] Fixed incorrect method call and parameter count. Now calls submitWholePinballJob.
                 submitWholePinballJob(instance, specCommandData, specBaseDirectory, outputDir);
@@ -192,6 +193,7 @@ public class SpecRunner
                 Console.WriteLine($"Error processing {instance.Benchmark}: {ex.Message}");
             }
         }
+        Console.WriteLine($"Extracted {benchmarkInstances.Count.ToString()} spec commands.");
     }
 
     public static void submitWholePinballJob(BenchmarkInstance instance, SpecCommandData specCommandData, string specBaseDirectory, string outputDir)
